@@ -7,6 +7,29 @@ import HowItWorksSection from '../components/HowItWorksSection';
 import TestimonialsSection from '../components/TestimonialsSection';
 import CtaBannerSection from '../components/CtaBannerSection';
 import Footer from '../components/Footer';
+import { HOME_SEO_COPY } from '../data/homeCopy';
+
+export const metadata = {
+  title: {
+    absolute: HOME_SEO_COPY.title,
+  },
+  description: HOME_SEO_COPY.description,
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    title: HOME_SEO_COPY.title,
+    description: HOME_SEO_COPY.description,
+    url: '/',
+    siteName: 'CarCrush24',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: HOME_SEO_COPY.title,
+    description: HOME_SEO_COPY.description,
+  },
+};
 
 export default function Home() {
   return (

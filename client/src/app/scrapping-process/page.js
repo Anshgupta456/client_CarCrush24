@@ -5,19 +5,25 @@ import Footer from '../../components/Footer';
 import { ExternalLink, CheckCircle2, ShieldCheck, ArrowRight } from 'lucide-react';
 
 export const metadata = {
-  title: 'Detailed Vehicle Scrapping Process Guide | VScrap Parivahan Steps | CarCrush24',
+  title: 'Vehicle Scrapping Process in India',
   description:
-    'Follow these detailed steps to legally scrap your old vehicle using the official VScrap Parivahan system. From RVSF inspection to instant payout, CoD issuance, and RTO deregistration.',
+    'Step-by-step guide to scrapping a vehicle at an RVSF: documents, RC cancellation, Certificate of Deposit (CoD) and Certificate of Vehicle Scrapping (CVS).',
   alternates: {
-    canonical: 'https://carcrush24.com/scrapping-process',
+    canonical: '/scrapping-process',
   },
   openGraph: {
-    title: 'Detailed Vehicle Scrapping Process Guide | VScrap Parivahan Steps | CarCrush24',
+    title: 'Vehicle Scrapping Process in India | CarCrush24',
     description:
-      'Follow these detailed steps to legally scrap your old vehicle using the official VScrap Parivahan system. From RVSF inspection to instant payout, CoD issuance, and RTO deregistration.',
+      'Step-by-step guide to scrapping a vehicle at an RVSF: documents, RC cancellation, Certificate of Deposit (CoD) and Certificate of Vehicle Scrapping (CVS).',
     url: 'https://carcrush24.com/scrapping-process',
     siteName: 'CarCrush24',
     type: 'article',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Vehicle Scrapping Process in India | CarCrush24',
+    description:
+      'Step-by-step guide to scrapping a vehicle at an RVSF: documents, RC cancellation, Certificate of Deposit (CoD) and Certificate of Vehicle Scrapping (CVS).',
   },
 };
 

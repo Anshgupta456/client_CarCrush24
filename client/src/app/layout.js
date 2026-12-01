@@ -17,7 +17,11 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: "CarCrush24 - Vehicle Scrapping & Recycling",
+  metadataBase: new URL('https://carcrush24.com'),
+  title: {
+    default: 'CarCrush24 - Vehicle Scrapping & Recycling',
+    template: '%s | CarCrush24',
+  },
   description: "Safe, responsible and eco-friendly vehicle disposal for two-wheelers, cars and commercial trucks across India.",
   icons: {
     icon: "/carcrush.ico",

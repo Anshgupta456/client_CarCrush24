@@ -6,19 +6,25 @@ import { HelplineButton } from '../../components/HelplineCallout';
 import { Car, Leaf, Recycle, IndianRupee, Eye, Droplets, ShieldCheck, Truck, Factory, FileCheck } from 'lucide-react';
 
 export const metadata = {
-  title: 'About CarCrush24 | Govt. Approved Vehicle Scrapping Facility (RVSF)',
+  title: 'About Us – Government-Authorised RVSF',
   description:
-    'CarCrush24 is a government-authorized RVSF offering certified, hassle-free vehicle scrapping for cars, bikes & trucks - legal RTO deregistration, fair payouts, zero middlemen.',
+    'Learn about CarCrush24, a government-authorised Registered Vehicle Scrapping Facility (RVSF) in North India making vehicle recycling simple and transparent.',
   alternates: {
-    canonical: 'https://carcrush24.com/about',
+    canonical: '/about',
   },
   openGraph: {
-    title: 'About CarCrush24 | Govt. Approved Vehicle Scrapping Facility (RVSF)',
+    title: 'About Us – Government-Authorised RVSF | CarCrush24',
     description:
-      'CarCrush24 is a government-authorized RVSF offering certified, hassle-free vehicle scrapping for cars, bikes & trucks - legal RTO deregistration, fair payouts, zero middlemen.',
+      'Learn about CarCrush24, a government-authorised Registered Vehicle Scrapping Facility (RVSF) in North India making vehicle recycling simple and transparent.',
     url: 'https://carcrush24.com/about',
     siteName: 'CarCrush24',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'About Us – Government-Authorised RVSF | CarCrush24',
+    description:
+      'Learn about CarCrush24, a government-authorised Registered Vehicle Scrapping Facility (RVSF) in North India making vehicle recycling simple and transparent.',
   },
 };
 
