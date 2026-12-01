@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 
 import QuoteForm from './QuoteForm';
+import { HOME_SEO_COPY } from '../data/homeCopy';
 
 export default function Hero() {
   return (
@@ -37,20 +38,18 @@ export default function Hero() {
           {/* Left Column: Headlines, Info, CTAs */}
           <div className="lg:col-span-7 flex flex-col items-start">
 
-            {/* Eyebrow badge */}
-            <div className="inline-flex items-center gap-2 mb-3 sm:mb-4">
-              <span className="text-[#6FCF3C] text-[11px] sm:text-[13px] font-bold tracking-[0.22em] uppercase">
-                Vehicle Recycling &amp; Scrapping Services
-              </span>
-            </div>
-
-            {/* Main Title */}
-            <h1 className="text-white text-2xl sm:text-3xl lg:text-5xl font-extrabold leading-[1.08] tracking-tight text-left">
-              Turn your old vehicle
-              <span className="text-[#6FCF3C] block mt-1">
-                into real value
-              </span>
+            {/* Primary Page H1 (Eyebrow Styling) */}
+            <h1 className="mb-3 sm:mb-4 text-[#6FCF3C] text-[11px] sm:text-[13px] font-bold tracking-[0.18em] sm:tracking-[0.22em] uppercase leading-relaxed text-left max-w-full">
+              {HOME_SEO_COPY.h1}
             </h1>
+
+            {/* Main Hero Subheading */}
+            <p className="text-white text-2xl sm:text-3xl lg:text-5xl font-extrabold leading-[1.08] tracking-tight text-left">
+              {HOME_SEO_COPY.heroSubheadingLead}{' '}
+              <span className="text-[#6FCF3C] block mt-1">
+                {HOME_SEO_COPY.heroSubheadingAccent}
+              </span>
+            </p>
 
             {/* Description */}
             <p className="mt-5 text-[#c7d6cc] text-base sm:text-[17px] leading-relaxed max-w-xl">

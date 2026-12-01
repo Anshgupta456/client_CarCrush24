@@ -12,12 +12,111 @@ export async function generateStaticParams() {
   return [];
 }
 
+const TRAILING_STOPWORDS = new Set([
+  'a', 'an', 'the', 'and', 'or', 'of', 'in', 'on', 'to', 'for',
+  'with', 'by', 'at', 'from', 'after', 'how', 'complete',
+]);
+
+function stripToPlainText(str) {
+  if (!str || typeof str !== 'string') return '';
+  return str
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[*_`~>#]+/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function shortenTitle(rawTitle, maxLen = 47) {
+  const cleaned = stripToPlainText(rawTitle)
+    .replace(/\s*[|\-–—]\s*CarCrush24(?:\s+Knowledge\s+Hub)?$/i, '')
+    .trim();
+
+  if (cleaned.length <= maxLen) {
+    return cleaned;
+  }
+
+  let cut = cleaned.slice(0, maxLen);
+  const lastSpace = cut.lastIndexOf(' ');
+  if (lastSpace > 15) {
+    cut = cut.slice(0, lastSpace);
+  }
+
+  cut = cut.replace(/[:,;\-–—&]+$/, '').trim();
+
+  const words = cut.split(/\s+/);
+  while (words.length > 3 && TRAILING_STOPWORDS.has(words[words.length - 1].toLowerCase())) {
+    words.pop();
+  }
+
+  return words.join(' ').replace(/[:,;\-–—&]+$/, '').trim();
+}
+
+function extractFirstParagraph(blog) {
+  if (Array.isArray(blog?.sections)) {
+    for (const sec of blog.sections) {
+      if (Array.isArray(sec?.paragraphs) && sec.paragraphs.length > 0) {
+        const text = stripToPlainText(sec.paragraphs[0]);
+        if (text) return text;
+      }
+    }
+  }
+  if (blog?.contentHtml) {
+    const pMatches = [...blog.contentHtml.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)];
+    for (const m of pMatches) {
+      const text = stripToPlainText(m[1]);
+      if (text) return text;
+    }
+    return stripToPlainText(blog.contentHtml);
+  }
+  return '';
+}
+
+function deriveBlogDescription(blog) {
+  const explicit = stripToPlainText(blog?.seoDescription || blog?.metaDescription);
+  let text = explicit || stripToPlainText(blog?.excerpt);
+  const firstPara = extractFirstParagraph(blog);
+
+  if (!text) {
+    text = firstPara;
+  } else if (text.length < 120 && firstPara && !text.includes(firstPara.slice(0, 30))) {
+    const joiner = /[.!?]$/.test(text) ? ' ' : '. ';
+    text = `${text}${joiner}${firstPara}`;
+  }
+
+  if (text.length <= 160) {
+    return text;
+  }
+
+  const slice160 = text.slice(0, 160);
+  const sentenceEnd = Math.max(
+    slice160.lastIndexOf('. '),
+    slice160.lastIndexOf('! '),
+    slice160.lastIndexOf('? ')
+  );
+  if (sentenceEnd >= 119) {
+    return slice160.slice(0, sentenceEnd + 1).trim();
+  }
+
+  const lastSpace = slice160.lastIndexOf(' ');
+  return (lastSpace > 100 ? slice160.slice(0, lastSpace) : slice160)
+    .replace(/[:,;\-–—\s]+$/, '')
+    .trim();
+}
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   let blog = null;
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://127.0.0.1:5000';
+  const apiBase = process.env.BACKEND_URL || process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_SITE_URL || 'http://127.0.0.1:5000';
   try {
-    const res = await fetch(`${baseUrl}/api/blogs/${slug}`, { cache: 'no-store' });
+    const res = await fetch(`${apiBase}/api/blogs/${slug}`, { cache: 'no-store' });
     if (res.ok) {
       const json = await res.json();
       if (json.data) blog = json.data;
@@ -26,14 +125,36 @@ export async function generateMetadata({ params }) {
 
   if (!blog) {
     return {
-      title: 'Blog Not Found | CarCrush24',
-      description: 'The requested blog article could not be found.',
+      title: 'Blog Not Found',
+      description: 'The requested blog article could not be found on CarCrush24. Browse our vehicle scrapping guides for RTO and policy help.',
+      alternates: {
+        canonical: `/blogs/${slug}`,
+      },
     };
   }
 
+  const shortTitle = shortenTitle(blog.seoTitle || blog.metaTitle || blog.title);
+  const description = deriveBlogDescription(blog);
+  const fullTitle = `${shortTitle} | CarCrush24`;
+
   return {
-    title: `${blog.title} | CarCrush24 Knowledge Hub`,
-    description: blog.excerpt,
+    title: shortTitle,
+    description,
+    alternates: {
+      canonical: `/blogs/${slug}`,
+    },
+    openGraph: {
+      title: fullTitle,
+      description,
+      url: `/blogs/${slug}`,
+      siteName: 'CarCrush24',
+      type: 'article',
+    },
+    twitter: {
+      card: 'summary',
+      title: fullTitle,
+      description,
+    },
   };
 }
 
