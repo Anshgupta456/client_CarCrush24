@@ -8,12 +8,23 @@ const nextConfig = {
   reactCompiler: true,
   images: {
     unoptimized: true,
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'res.cloudinary.com',
+      },
+    ],
   },
   async rewrites() {
+    const cleanBackendUrl = backendUrl.replace(/\/$/, '');
     return [
       {
         source: '/api/:path*',
-        destination: `${backendUrl.replace(/\/$/, '')}/api/:path*`,
+        destination: `${cleanBackendUrl}/api/:path*`,
+      },
+      {
+        source: '/uploads/:path*',
+        destination: `${cleanBackendUrl}/uploads/:path*`,
       },
     ];
   },
