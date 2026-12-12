@@ -9,7 +9,7 @@ import authRoutes from './routes/authRoutes.js';
 import leadRoutes from './routes/leadRoutes.js';
 import inventoryRoutes from './routes/inventoryRoutes.js';
 import contentRoutes from './routes/contentRoutes.js';
-import uploadRoutes from './routes/uploadRoutes.js';
+import uploadRoutes, { uploadDir } from './routes/uploadRoutes.js';
 import companyRoutes from './routes/companyRoutes.js';
 import policyRoutes from './routes/policyRoutes.js';
 import analyticsRoutes from './routes/analyticsRoutes.js';
@@ -57,6 +57,10 @@ app.get('/api/health', (req, res) => {
     time: new Date().toISOString(),
   });
 });
+
+// Serve uploaded media files dynamically (avoids Next.js production public/ manifest 404s)
+app.use('/api/uploads', express.static(uploadDir));
+app.use('/uploads', express.static(uploadDir));
 
 // Mount Routes
 app.use('/api/admin/auth', authRoutes);

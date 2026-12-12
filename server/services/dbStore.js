@@ -87,7 +87,7 @@ export const defaultPolicies = {
       {
         id: 'contact-grievance',
         heading: '7. Grievance Redressal & Compliance Desk',
-        content: 'If you have questions, concerns, or grievances regarding this Privacy Policy or your personal records, contact our designated Grievance Officer:\n• Company: CarCrush24 (Garhwal Scrap Private Limited)\n• Compliance Desk: legal@carcrush24.com / support@carcrush24.com\n• Helpline: 1800-22-CRUSH / +91 7310756278\n• Registered Address: Devbhoomi Industrial Areas, Khasra no. 216, Khatakhedi, Roorkee, Uttarakhand, 247667.\n• Primary Unit Address: Devbhoomi Industrial Areas, Khasra no. 216, Khatakhedi, Roorkee, Uttarakhand, 247667.'
+        content: 'If you have questions, concerns, or grievances regarding this Privacy Policy or your personal records, contact our designated Grievance Officer:\n• Company: CarCrush24 (Garhwal Scrap Private Limited)\n• Compliance Desk: legal@carcrush24.com / support@carcrush24.com\n• Helpline: 1800-22-CRUSH / +91 9068665363\n• Registered Address: Devbhoomi Industrial Areas, Khasra no. 216, Khatakhedi, Roorkee, Uttarakhand, 247667.\n• Primary Unit Address: Devbhoomi Industrial Areas, Khasra no. 216, Khatakhedi, Roorkee, Uttarakhand, 247667.'
       }
     ]
   },
